@@ -16,7 +16,63 @@ O projeto tem como objetivo praticar conceitos de **POO**, principalmente **inte
 
 ## Modelagem UML
 
-O iPhone implementa três interfaces, cada uma representando uma de suas funcionalidades:
+---
+config:
+  theme: redux
+---
+
+classDiagram
+    direction TB
+
+    class iPhone {
+    }
+
+    class App_navegador {
+        +exibirPagina()
+        +adicionarNovaAba()
+        +atualizarPagina()
+    }
+
+    class App_telefone {
+        +ligar()
+        +atender()
+        +iniciarCorreioVoz()
+    }
+
+    class Player_musical {
+        +tocar()
+        +pausar()
+        +selecionarMusica()
+    }
+
+    class ReprodutorMusical {
+        <<interface>>
+        +tocar()
+        +pausar()
+        +selecionarMusica()
+    }
+
+    class AparelhoTelefonico {
+        <<interface>>
+        +ligar()
+        +atender()
+        +iniciarCorreioVoz()
+    }
+
+    class NavegadorInternet {
+        <<interface>>
+        +exibirPagina()
+        +adicionarNovaAba()
+        +atualizarPagina()
+    }
+
+    iPhone -- App_navegador
+    iPhone -- App_telefone
+    iPhone -- Player_musical
+
+    App_navegador ..|> NavegadorInternet
+    App_telefone ..|> AparelhoTelefonico
+    Player_musical ..|> ReprodutorMusical
 
 
  iPhone:
