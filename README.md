@@ -15,59 +15,62 @@ Criar uma representação UML e implementar em Java um componente que reúna tr�
 O projeto tem como objetivo praticar conceitos de **POO**, principalmente **interfaces, abstração e implementação de métodos**.
 
 ## Modelagem UML
-```mermaid
-classDiagram
-    direction TB
 
-    class iPhone {
-    }
+O iPhone implementa três interfaces, cada uma representando uma de suas funcionalidades:
 
-    class App_navegador {
-        +exibirPagina()
-        +adicionarNovaAba()
-        +atualizarPagina()
-    }
 
-    class App_telefone {
-        +ligar()
-        +atender()
-        +iniciarCorreioVoz()
-    }
+ iPhone:
+ 
+    Interfaces.ReprodutorMusical: 
+    + tocar()
+    + pausar() 
+    + selecionarMusica()
+    
+    Interfaces.AparelhoTelefonico:
+     + ligar()
+     + atender() 
+     + iniciar...()
+    
+    NavegadorInternet :
+    + exibirPagina()
+    + adicionarNovaAba()
+    + atualizarPagina()
 
-    class Player_musical {
-        +tocar()
-        +pausar()
-        +selecionarMusica()
-    }
 
-    class ReprodutorMusical {
-        <<interface>>
-        +tocar()
-        +pausar()
-        +selecionarMusica()
-    }
+##  Reprodutor Musical
 
-    class AparelhoTelefonico {
-        <<interface>>
-        +ligar()
-        +atender()
-        +iniciarCorreioVoz()
-    }
+Interface responsável pelas funcionalidades relacionadas à reprodução de músicas.
 
-    class NavegadorInternet {
-        <<interface>>
-        +exibirPagina()
-        +adicionarNovaAba()
-        +atualizarPagina()
-    }
+Métodos:
 
-    iPhone -- App_navegador
-    iPhone -- App_telefone
-    iPhone -- Player_musical
+```java
+void tocar();
+void pausar();
+void selecionarMusica(String musica);
+```
 
-    App_navegador ..|> NavegadorInternet
-    App_telefone ..|> AparelhoTelefonico
-    Player_musical ..|> ReprodutorMusical
+## Aparelho Telefônico
+
+Interface responsável pelas funcionalidades relacionadas às chamadas telefônicas.
+
+Métodos:
+
+```java
+void ligar(String numero);
+void atender();
+void iniciarCorreioVoz();
+```
+
+## Navegador na Internet
+
+Interface responsável pelas funcionalidades relacionadas à navegação na internet.
+
+Métodos:
+
+```java
+void exibirPagina(String url);
+void adicionarNovaAba();
+void atualizarPagina();
 ```
 
 ## Tecnologias utilizadas
